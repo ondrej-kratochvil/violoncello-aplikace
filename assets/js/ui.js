@@ -39,6 +39,13 @@ const bToHMap = {
     B: 'H', Bb: 'Hb', b: 'h', bb: 'hb', b1: 'h1', bb1: 'hb1', B1: 'H1', Bb1: 'Hb1'
 };
 
+// jen vlastní klíče tabulky (slovo „constructor“ v zadání nesmí vrátit funkci z prototypu)
+function lookup(map, key) {
+    if (Object.hasOwn(map, key)) return map[key];
+    const lower = key.toLowerCase();
+    return Object.hasOwn(map, lower) ? map[lower] : undefined;
+}
+
 function normalizeInputTokens(input) {
     const flatToSharpMap = {
         Cb: 'H', Db: 'C#', Eb: 'D#', Fb: 'E', Gb: 'F#', Ab: 'G#', Hb: 'A#',
@@ -53,10 +60,10 @@ function normalizeInputTokens(input) {
     return input.map((token) => {
         let x = germanToCanonical(token);
         x = normalizeOctaveAccidentalSwap(x);
-        x = bToHMap[x] || bToHMap[x.toLowerCase()] || x;
-        const flat = flatToSharpMap[x] || flatToSharpMap[x.toLowerCase()];
+        x = lookup(bToHMap, x) || x;
+        const flat = lookup(flatToSharpMap, x);
         if (flat) return flat;
-        const sharp = sharpToNaturalMap[x] || sharpToNaturalMap[x.toLowerCase()];
+        const sharp = lookup(sharpToNaturalMap, x);
         if (sharp) return sharp;
         return x;
     });
@@ -317,7 +324,7 @@ export function initUI() {
     const sequenceParam = urlParams.get('sequence');
     const melodyInputEl = document.getElementById('melodyInput');
     if (sequenceParam && melodyInputEl) {
-        melodyInputEl.value = decodeURIComponent(sequenceParam);
+        melodyInputEl.value = sequenceParam; // už dekódované přes URLSearchParams
     }
     if (!sequenceParam && melodyInputEl) {
         const savedState = loadLastFingeringState();

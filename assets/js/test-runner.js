@@ -31,6 +31,10 @@ const loadDeps = (async () => {
 
 export const ready = loadDeps;
 
+function escapeHtml(s) {
+    return String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
 function getStringColors() {
     const body = getComputedStyle(document.body);
     const root = getComputedStyle(document.documentElement);
@@ -123,8 +127,8 @@ export function runAllTests() {
         const indexUrl = `../../prstoklad.php?sequence=${sequenceParam}`;
         const hasValidResult = result != null && result.length === suite.input.length;
 
-        const nameStr = (suite.nameKey && t(suite.nameKey)) || suite.name;
-        const descStr = (suite.descriptionKey && t(suite.descriptionKey)) || suite.description;
+        const nameStr = (suite.nameKey && t(suite.nameKey)) || escapeHtml(suite.name); // vlastní testy pojmenovává uživatel
+        const descStr = (suite.descriptionKey && t(suite.descriptionKey)) || escapeHtml(suite.description);
         const header = document.createElement('div');
         header.innerHTML = `
             <div class="flex items-start justify-between mb-2">
