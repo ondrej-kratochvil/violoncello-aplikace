@@ -215,7 +215,7 @@ $I18N_VERSION = max(filemtime($i18nDir . '/cs.json'), filemtime($i18nDir . '/en.
 ?>
     <script>window.__JS_VERSIONS__ = <?= json_encode($JS_VERSIONS) ?>; window.__I18N_VERSION__ = <?= (int) $I18N_VERSION ?>;</script>
     <script>window.__I18N_SCRIPT__ = new URL('./assets/js/i18n.js' + (window.__JS_VERSIONS__?.i18n ? '?v=' + window.__JS_VERSIONS__.i18n : ''), document.baseURI || window.location.href).href;</script>
-    <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.5/build/cjs/vexflow.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.5/build/cjs/vexflow.min.js" integrity="sha384-2/3yi7/udMXo5SQ9s3QMB8pAqcJc3nnk0QSZg1oL8RByfPa4pclEDVUapNg1Oiwu" crossorigin="anonymous"></script>
     <script type="module">
         const V = window.__JS_VERSIONS__ || {};
         const { initI18n, t } = await import(window.__I18N_SCRIPT__);

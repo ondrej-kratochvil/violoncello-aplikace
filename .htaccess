@@ -32,3 +32,17 @@
 
 # Výchozí soubor
 DirectoryIndex index.php
+
+# Z webu nedostupné: repozitář, nastavení editoru a vývojová dokumentace
+Options -Indexes
+<IfModule mod_alias.c>
+    RedirectMatch 404 "/\.(git|github|cursor)(/|$)"
+    RedirectMatch 404 "/(README\.md|dev/docs/.*|tests/.*)$"
+</IfModule>
+
+# Bezpečnostní hlavičky
+<IfModule mod_headers.c>
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

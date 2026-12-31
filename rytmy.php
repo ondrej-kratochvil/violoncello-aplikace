@@ -45,7 +45,7 @@ $toolTitleKey = 'rhythms.title';
         </main>
 <?php require __DIR__ . '/assets/partials/footer.php'; ?>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.5/build/cjs/vexflow.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vexflow@4.2.5/build/cjs/vexflow.min.js" integrity="sha384-2/3yi7/udMXo5SQ9s3QMB8pAqcJc3nnk0QSZg1oL8RByfPa4pclEDVUapNg1Oiwu" crossorigin="anonymous"></script>
 <?php
 $jsDir = __DIR__ . '/assets/js';
 $i18nDir = __DIR__ . '/assets/i18n';

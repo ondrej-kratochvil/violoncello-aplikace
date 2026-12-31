@@ -85,6 +85,11 @@ function filterOptionsByConstraint(options, constraint) {
     return options.filter(opt => matchesConstraint(opt, constraint));
 }
 
+// možnosti tónu; neznámé slovo (i „constructor“ apod.) = žádné
+function optionsFor(note) {
+    return Object.hasOwn(model, note) ? model[note] : undefined;
+}
+
 // --- THE METODICAL ALGORITHM v7 ---
 
 function solve(sequence, constraints = null) {
@@ -92,7 +97,7 @@ function solve(sequence, constraints = null) {
     if (isDev) console.log('=== ŘEŠENÍ SEKVENCE:', sequence.join(' '), '===');
     let layers = [];
 
-    const firstOptions = filterOptionsByConstraint(model[sequence[0]] || [], constraints ? constraints[0] : null);
+    const firstOptions = filterOptionsByConstraint(optionsFor(sequence[0]) || [], constraints ? constraints[0] : null);
     if (!firstOptions.length) return null;
 
     layers[0] = firstOptions.map(opt => ({
@@ -106,7 +111,7 @@ function solve(sequence, constraints = null) {
 
     for (let i = 1; i < sequence.length; i++) {
         const note = sequence[i];
-        const rawOptions = model[note];
+        const rawOptions = optionsFor(note);
         if (!rawOptions) return null;
         const options = filterOptionsByConstraint(rawOptions, constraints ? constraints[i] : null);
         if (!options.length) return null;
