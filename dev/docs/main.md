@@ -40,7 +40,7 @@ Projekt používá **PHP** pro layout (hlavička a patička v `assets/partials/`
 - **Dependencies**: Tailwind CSS přes CDN (záměrně pro rychlý vývoj UI; předpis .cursorrules preferuje sémantické CSS – design systém a barvy zůstávají v `main.css`, Tailwind slouží pro layout a utility)
 
 ### Architektura
-- **Struktura**: Root obsahuje `index.php`, `accessibility.php`, `.htaccess`, `.gitignore`, `README.md`, `.env.example`, `.cursorrules`
+- **Struktura**: Root obsahuje `index.php`, `accessibility.php`, `.htaccess`, `.gitignore`, `README.md`, `.env-example`, `.cursorrules`
 - **Assets**: `/assets/css`, `/assets/js`, `/assets/img`, `/assets/i18n` (cs.json, en.json), `/assets/partials` (topbar, footer); VexFlow (CDN, CJS build)
 - **Dokumentace a testy**: `/dev/docs`, `/dev/tests` (nenasazuje se na produkci)
 - **i18n**: Vlastní modul `i18n.js`, překlady v JSON; jazyk a H/B ukládány do `localStorage`; `applyTranslations()` obsluhuje i `[data-i18n-title]` pro tooltipy

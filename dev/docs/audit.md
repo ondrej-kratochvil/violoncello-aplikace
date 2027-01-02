@@ -28,7 +28,7 @@ Projekt **Cello Fingering Assistant** splňuje většinu pravidel. Po aktualizac
 - **i18n**: Čeština + angličtina, `assets/i18n/cs.json` a `en.json`, `t(key)`, `data-i18n` / `data-i18n-html` / `data-i18n-aria-label`, přepínač jazyka, uložení do `localStorage`, dynamický obsah (včetně modalu „Uložit jako test“ při změně jazyka).
 
 ### Architektura a root
-- **Root**: Obsahuje pouze `index.php`, `.htaccess`, `.gitignore`, `README.md`, `.env.example`, `assets/`, `.cursorrules`. Žádná dokumentace ani testy v rootu – ty jsou v `dev/docs/` a `dev/tests/`. ✅
+- **Root**: Obsahuje pouze `index.php`, `.htaccess`, `.gitignore`, `README.md`, `.env-example`, `assets/`, `.cursorrules`. Žádná dokumentace ani testy v rootu – ty jsou v `dev/docs/` a `dev/tests/`. ✅
 - **Struktura**: `assets/` (css, js, img, i18n, partials), `dev/docs/`, `dev/tests/`. Bez `src/`, `api/`, `config.php` (projekt není full-stack). Chybí `dev/scripts/` – nepovinné, pokud nejsou diagnostické skripty.
 
 ### Dokumentace a testování

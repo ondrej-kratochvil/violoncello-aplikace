@@ -69,7 +69,7 @@ Cíl: jednotný firemní standard mezi projekty, s možností projektových výj
 7. **Čistý root**  
    Root = **pouze** produkční soubory.  
    V rootu **nesmí**: dokumentace (→ dev/docs/), testy (→ dev/tests/), migrace/diagnostika (→ dev/sql/, dev/scripts/), schémata (→ dev/sql/).  
-   V rootu **smí**: index, .htaccess, .gitignore, README.md, .env.example, config.php (Full-stack), api/ (Full-stack), assets/, src/ (Full-stack).  
+   V rootu **smí**: index, .htaccess, .gitignore, README.md, .env-example, config.php (Full-stack), api/ (Full-stack), assets/, src/ (Full-stack).  
    **dev/scripts/** pro testovací a diagnostické skripty.
 
 8. **Délka souborů a modularita**  
